@@ -5,14 +5,14 @@ import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 
-@Schema(description = "로그인 및 회원가입 요청")
-data class AuthRequest(
-    @field:Email(message = "올바른 이메일 형식이 아닙니다.")
+@Schema(description = "로그인 및 회원가입 요청")  // = 개발자용 html = 사용x
+data class AuthRequest(     //요청처리 테이블 형태
+    @field:Email(message = "올바른 이메일 형식이 아닙니다.") //예시문
     @field:NotBlank(message = "이메일은 필수입니다.")
     @field:Schema(description = "사용자 이메일", example = "gsjang@test.com")
     val email: String,
 
-    @field:NotBlank(message = "비밀번호는 필수입니다.")
+    @field:NotBlank(message = "비밀번호는 필수입니다.")   //not null
     @field:Schema(description = "비밀번호 (최소 6자 이상)", example = "pass123")
     val password: String
 )
@@ -25,7 +25,8 @@ data class RefreshTokenRequest(
 )
 
 @Schema(description = "Supabase 토큰 응답")
-data class SupabaseTokenResponse(
+data class SupabaseTokenResponse(       //응답처리 테이블 형태
+                                        //entry -> dto 변환함수
     @JsonProperty("access_token")
     val accessToken: String,
 
